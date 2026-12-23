@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>纯ai短剧_AI短剧制作平台_全流程AI短剧生成工具</title>
+<meta name="description" content="纯ai短剧是一站式AI短剧创作平台，提供剧本生成、分镜设计、AI配音与一键成片，助力团队高效完成纯AI短剧制作与分发。">
+<meta name="keywords" content="纯ai短剧,AI短剧制作,AI短剧平台,AI短剧生成,短剧创作工具">
+<link rel="canonical" href="https://www.chunaiduanju.example/">
+<meta property="og:title" content="纯ai短剧_AI短剧制作平台_全流程AI短剧生成工具">
+<meta property="og:description" content="纯ai短剧是一站式AI短剧创作平台，覆盖剧本、分镜、配音、成片与分发全链路。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#2f4bff;
+  --brand-2:#7b3cff;
+  --brand-soft:#eef1ff;
+  --ink:#141a2e;
+  --ink-2:#3b4360;
+  --ink-3:#6a7390;
+  --line:#e2e6f2;
+  --surface:#ffffff;
+  --surface-2:#f6f8fd;
+  --radius:16px;
+  --shadow:0 8px 30px rgba(28,40,90,.08);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--surface);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:6px}
+::selection{background:var(--brand);color:#fff}
+
+.wrap{width:min(100% - 2.4rem, var(--maxw));margin-inline:auto}
+.skip{position:absolute;left:-999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.22rem;letter-spacing:.5px}
+.logo-mark{
+  width:38px;height:38px;border-radius:11px;flex:none;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;display:grid;place-items:center;font-size:.9rem;font-weight:800;
+  box-shadow:0 6px 16px rgba(47,75,255,.32);
+}
+.nav{display:flex;align-items:center;gap:1.4rem}
+.nav a{font-size:.95rem;color:var(--ink-2);position:relative;padding:.25rem 0;transition:color .2s}
+.nav a:hover,.nav a:focus-visible{color:var(--brand)}
+.nav a::after{
+  content:"";position:absolute;left:0;right:100%;bottom:-2px;height:2px;
+  background:linear-gradient(90deg,var(--brand),var(--brand-2));transition:right .25s;
+}
+.nav a:hover::after{right:0}
+.header-cta{
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;padding:.55rem 1.15rem;border-radius:999px;font-size:.92rem;font-weight:600;
+  transition:transform .2s,box-shadow .2s;white-space:nowrap;
+}
+.header-cta:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(47,75,255,.3)}
+.menu-toggle{
+  display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);
+  place-items:center;background:var(--surface-2);
+}
+.menu-toggle span{display:block;width:20px;height:2px;background:var(--ink);position:relative}
+.menu-toggle span::before,.menu-toggle span::after{
+  content:"";position:absolute;left:0;width:20px;height:2px;background:var(--ink);
+}
+.menu-toggle span::before{top:-6px}
+.menu-toggle span::after{top:6px}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:4.2rem 0 3.4rem;background:linear-gradient(180deg,#f3f5ff 0%,#ffffff 82%)}
+.hero::before,.hero::after{
+  content:"";position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;pointer-events:none;
+}
+.hero::before{width:420px;height:420px;background:#b9c4ff;top:-140px;right:-90px}
+.hero::after{width:340px;height:340px;background:#dcc9ff;bottom:-160px;left:-100px}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--brand-soft);color:var(--brand);
+  padding:.35rem .9rem;border-radius:999px;font-size:.82rem;font-weight:600;letter-spacing:.3px;
+}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--brand);display:block}
+h1{font-size:clamp(1.9rem,4.2vw,3.05rem);line-height:1.28;margin:1rem 0 1rem;letter-spacing:-.5px}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:var(--ink-2);font-size:1.03rem;max-width:34em;margin:0 0 1.6rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.9rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;padding:.78rem 1.5rem;border-radius:999px;
+  font-weight:600;font-size:.96rem;transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 8px 20px rgba(47,75,255,.28)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 26px rgba(47,75,255,.34)}
+.btn-ghost{border:1px solid var(--line);background:#fff;color:var(--ink)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+.hero-stats{display:flex;gap:2.2rem;margin-top:2.2rem;flex-wrap:wrap}
+.hero-stats b{display:block;font-size:1.5rem;color:var(--brand);line-height:1.2}
+.hero-stats span{font-size:.84rem;color:var(--ink-3)}
+.hero-visual{position:relative}
+.hero-visual .shot{
+  border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(24,34,80,.18);
+  border:1px solid rgba(255,255,255,.7);transform:rotate(1.2deg);
+}
+.hero-chip{
+  position:absolute;background:#fff;border-radius:14px;padding:.6rem .9rem;font-size:.82rem;font-weight:600;
+  box-shadow:var(--shadow);display:flex;align-items:center;gap:.5rem;border:1px solid var(--line);
+}
+.hero-chip.a{bottom:-18px;left:-14px}
+.hero-chip.b{top:14px;right:-18px}
+.hero-chip .dot{width:9px;height:9px;border-radius:50%;background:#22c58b}
+
+/* Sections */
+section{padding:3.6rem 0}
+.sec-head{max-width:44rem;margin-bottom:2.2rem}
+.sec-head .kicker{color:var(--brand);font-weight:700;font-size:.85rem;letter-spacing:1.4px}
+h2{font-size:clamp(1.45rem,2.6vw,2.05rem);line-height:1.35;margin:.4rem 0 .7rem}
+.sec-head p{color:var(--ink-2);margin:0}
+.alt{background:var(--surface-2)}
+
+/* Feature grid */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c9d2ff}
+.card .ico{
+  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:1.15rem;
+  background:var(--brand-soft);color:var(--brand);margin-bottom:.9rem;font-weight:700;
+}
+.card h3{font-size:1.08rem;margin:0 0 .5rem}
+.card p{color:var(--ink-2);font-size:.93rem;margin:0}
+
+/* Workflow */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;counter-reset:s}
+.step{
+  background:#fff;border-radius:var(--radius);padding:1.4rem;border:1px solid var(--line);position:relative;overflow:hidden;
+  transition:transform .22s,box-shadow .22s;
+}
+.step:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.step::before{
+  counter-increment:s;content:counter(s);
+  position:absolute;right:.7rem;top:.2rem;font-size:2.6rem;font-weight:800;color:#eef1ff;
+}
+.step h3{font-size:1rem;margin:.2rem 0 .45rem;position:relative}
+.step p{font-size:.9rem;color:var(--ink-2);margin:0;position:relative}
+
+/* Filter gallery */
+.toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.5rem}
+.search-box{
+  display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:.5rem 1rem;flex:1;min-width:220px;
+}
+.search-box input{border:0;outline:none;flex:1;font:inherit;background:transparent;color:var(--ink)}
+.search-box input::placeholder{color:#9aa3bd}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.42rem 1rem;font-size:.88rem;
+  color:var(--ink-2);transition:all .2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.tip{font-size:.88rem;color:var(--ink-3);margin:0 0 1.1rem}
+.filter-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.work{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s;
+}
+.work:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.work .thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#e9edff}
+.work .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.work:hover .thumb img{transform:scale(1.06)}
+.work .tag{
+  position:absolute;left:.7rem;top:.7rem;background:rgba(20,26,46,.72);color:#fff;
+  font-size:.75rem;padding:.2rem .6rem;border-radius:999px;backdrop-filter:blur(4px);
+}
+.work-body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.work-body h3{font-size:1.02rem;margin:0}
+.work-body p{font-size:.9rem;color:var(--ink-2);margin:0;flex:1}
+.work-meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.4rem}
+.act{display:flex;gap:.4rem}
+.act button{
+  display:inline-flex;align-items:center;gap:.32rem;font-size:.84rem;color:var(--ink-3);
+  border:1px solid var(--line);border-radius:999px;padding:.28rem .7rem;transition:all .2s;background:#fff;
+}
+.act button:hover{border-color:var(--brand);color:var(--brand)}
+.act button.liked{background:var(--brand-soft);border-color:var(--brand);color:var(--brand);font-weight:600}
+.act button.saved{background:#fff3e6;border-color:#f0a35c;color:#b4661a;font-weight:600}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink-3);padding:2.6rem 0;border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* Quote / case */
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:center}
+.case-quote{
+  background:linear-gradient(150deg,#1b2a6b,#3a2c8f);color:#fff;border-radius:22px;padding:2.2rem;
+  box-shadow:0 22px 50px rgba(30,40,110,.28);
+}
+.case-quote p{font-size:1.04rem;margin:0 0 1.2rem;color:#e8e9ff}
+.case-quote .who{font-size:.88rem;color:#b9c0ff}
+.case-quote .who b{display:block;color:#fff;font-size:.98rem}
+.kv{display:grid;gap:1rem}
+.kv-row{display:grid;grid-template-columns:110px 1fr;gap:1rem;padding:.8rem 0;border-bottom:1px dashed var(--line)}
+.kv-row dt{color:var(--ink-3);font-size:.9rem;margin:0}
+.kv-row dd{margin:0;font-size:.94rem;color:var(--ink-2)}
+dl{margin:0}
+
+/* FAQ */
+.faq{display:grid;gap:.8rem;max-width:56rem}
+.faq-item{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;padding:1.05rem 1.2rem;display:flex;justify-content:space-between;
+  align-items:center;gap:1rem;font-weight:600;font-size:1rem;transition:background .2s;
+}
+.faq-q:hover{background:var(--surface-2)}
+.faq-q .plus{color:var(--brand);font-size:1.3rem;line-height:1;transition:transform .25s}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-a p{margin:0;padding:0 1.2rem 1.1rem;color:var(--ink-2);font-size:.94rem}
+
+/* CTA band */
+.cta-band{
+  background:linear-gradient(120deg,var(--brand),var(--brand-2));color:#fff;border-radius:24px;
+  padding:2.6rem;display:grid;grid-template-columns:1.4fr .6fr;gap:1.6rem;align-items:center;
+  box-shadow:0 20px 46px rgba(47,75,255,.28);
+}
+.cta-band h2{margin:0 0 .6rem;color:#fff}
+.cta-band p{margin:0;color:#e6e9ff;font-size:.96rem}
+.cta-band .btn{background:#fff;color:var(--brand);justify-self:end}
+.cta-band .btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(0,0,0,.16)}
+
+/* Footer */
+.site-footer{background:#101528;color:#b9c0d8;padding:3rem 0 1.6rem;margin-top:3.4rem}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2rem}
+.site-footer h4{color:#fff;font-size:.98rem;margin:0 0 .9rem}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.5rem;font-size:.9rem}
+.site-footer a:hover{color:#fff}
+.foot-logo{display:flex;align-items:center;gap:.55rem;color:#fff;font-weight:800;font-size:1.1rem;margin-bottom:.8rem}
+.foot-about{font-size:.9rem;max-width:32em;margin:0}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.83rem;color:#8b94b2;
+}
+
+/* Toast + back to top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#141a2e;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:all .3s;z-index:80;box-shadow:0 10px 26px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#toTop{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+  background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);
+  display:grid;place-items:center;font-size:1.1rem;color:var(--brand);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:70;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{transform:translateY(-3px)}
+
+/* Modal */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(12,18,38,.55);backdrop-filter:blur(3px);
+  display:grid;place-items:center;padding:1.2rem;z-index:90;opacity:0;pointer-events:none;transition:opacity .25s;
+}
+.modal-mask.show{opacity:1;pointer-events:auto}
+.modal{
+  background:#fff;border-radius:20px;padding:1.8rem;width:min(100%,460px);box-shadow:0 30px 70px rgba(0,0,0,.3);
+  transform:translateY(14px);transition:transform .25s;
+}
+.modal-mask.show .modal{transform:translateY(0)}
+.modal h3{margin:0 0 .7rem;font-size:1.15rem}
+.modal p{color:var(--ink-2);font-size:.92rem;margin:0 0 1rem}
+.modal label{display:block;font-size:.86rem;color:var(--ink-3);margin-bottom:.35rem}
+.modal input,.modal textarea{
+  width:100%;border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem;font:inherit;color:var(--ink);
+  background:var(--surface-2);outline:none;resize:vertical;
+}
+.modal input:focus,.modal textarea:focus{border-color:var(--brand);background:#fff}
+.modal-actions{display:flex;justify-content:flex-end;gap:.7rem;margin-top:1.2rem}
+.modal-actions .btn{padding:.6rem 1.2rem}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2.2rem}
+  .hero-visual{max-width:560px}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .filter-grid{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .cta-band{grid-template-columns:1fr;text-align:left}
+  .cta-band .btn{justify-self:start}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;gap:0;padding:.4rem 1.2rem 1rem;
+    box-shadow:0 14px 30px rgba(28,40,90,.1);
+    display:none;
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.75rem 0;border-bottom:1px solid var(--line);font-size:1rem}
+  .nav a::after{display:none}
+  .nav .header-cta{margin-top:.9rem;text-align:center;border-bottom:0}
+  .menu-toggle{display:grid}
+  .header-cta.desktop{display:none}
+  section{padding:2.6rem 0}
+  .hero{padding:2.6rem 0 2.4rem}
+  .hero-stats{gap:1.4rem}
+  .grid-3,.steps,.filter-grid{grid-template-columns:1fr}
+  .case-grid{grid-template-columns:1fr;gap:1.6rem}
+  .foot-grid{grid-template-columns:1fr}
+  .cta-band{padding:1.8rem}
+  .kv-row{grid-template-columns:1fr;gap:.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="纯ai短剧 首页">
+      <span class="logo-mark" aria-hidden="true">AI</span>
+      <span>纯ai短剧</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="primaryNav">
+      <span></span>
+    </button>
+    <nav class="nav" id="primaryNav" aria-label="主导航">
+      <a href="#capability">核心能力</a>
+      <a href="#workflow">创作流程</a>
+      <a href="#works">作品案例</a>
+      <a href="#service">服务方案</a>
+      <a href="#faq">常见问题</a>
+      <a class="header-cta" href="#contact">预约演示</a>
+    </nav>
+    <a class="header-cta desktop" href="#contact">预约演示</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><i></i>2026 全新版本 · 全链路 AI 短剧</span>
+      <h1>纯ai短剧，让每一个想法<em>直接成片</em></h1>
+      <p class="lead">从一句梗概到可上线成片，纯ai短剧把剧本、分镜、角色、配音、剪辑与字幕收进同一条流水线。创作者不必在十个软件之间来回切换，在浏览器里就能完成一部 AI 短剧的全部制作。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#works">查看作品案例 →</a>
+        <a class="btn btn-ghost" href="#workflow">了解创作流程</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>12 分钟</b><span>平均首版成片耗时</span></div>
+        <div><b>46 万+</b><span>注册创作者</span></div>
+        <div><b>98.4%</b><span>角色一致性保持率</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="shot">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80" alt="纯ai短剧创作团队在屏幕前查看AI生成的分镜与成片预览" width="900" height="600" loading="lazy">
+      </div>
+      <div class="hero-chip a"><span class="dot" aria-hidden="true"></span>成片已导出 1080P</div>
+      <div class="hero-chip b">AI 配音 · 12 种情绪</div>
+    </div>
+  </div>
+</section>
+
+<section id="capability">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">核心能力</span>
+      <h2>一套系统，覆盖纯ai短剧的全部关键环节</h2>
+      <p>纯ai短剧把过去分散在编剧、美术、配音、剪辑之间的协作，收束为一个可检索、可复用、可版本化的创作工作台。每条能力都直接服务于短剧的节奏、人物与情绪。</p>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <div class="ico" aria-hidden="true">剧</div>
+        <h3>剧本结构化生成</h3>
+        <p>输入一句话梗概，自动展开为分场剧本，标注冲突点、反转位与钩子节点，并按竖屏短剧的节奏输出每场时长建议，方便你二次精修。</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">镜</div>
+        <h3>智能分镜设计</h3>
+        <p>根据剧本自动生成景别、运镜与画面描述，支持中近景特写切换、镜头组接与节奏曲线预览，让纯ai短剧的视觉语言保持统一。</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">角</div>
+        <h3>角色一致性锁定</h3>
+        <p>为每个角色建立独立形象档案，跨镜头保持五官、发型与服装的稳定呈现，避免同一演员在不同场景中"换脸"，这是长篇 AI 短剧的关键。</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">声</div>
+        <h3>多音色 AI 配音</h3>
+        <p>内置十二种情绪嗓音，支持语速、停顿与呼吸感微调，对白与旁白分轨输出，可直接进入配音轨编辑，不必再外接录音流程。</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">剪</div>
+        <h3>自动剪辑与字幕</h3>
+        <p>按分镜节奏自动组接素材，生成竖屏构图与安全区提示，同步输出中英双语字幕与封面候选，让纯ai短剧作品在首帧就抓住注意力。</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">发</div>
+        <h3>多平台版本分发</h3>
+        <p>一次创作，自动适配不同平台的画幅、时长与封面尺寸，输出带元数据的成片包，标注发布节奏建议，减少重复劳动。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="workflow">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">创作流程</span>
+      <h2>四步完成一部纯ai短剧</h2>
+      <p>流程被刻意压缩到四步，每一步都保留人工介入的入口：你可以全自动跑通，也可以在任何节点停下来修改，再继续向后推进。</p>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <h3>定义项目</h3>
+        <p>填写题材、受众、集数与单集时长，选择情绪基调。纯ai短剧会据此推荐叙事结构与角色配置，形成一份可执行的创作蓝图。</p>
+      </article>
+      <article class="step">
+        <h3>生成剧本与角色</h3>
+        <p>确认梗概后，系统产出分场剧本与角色档案。你可以逐句改写对白、替换角色形象，所有修改都会同步到后续的分镜描述。</p>
+      </article>
+      <article class="step">
+        <h3>生成画面与声音</h3>
+        <p>批量生成镜头画面与配音轨，按场景顺序排列。支持单镜头重绘与局部替换，不满意的地方不必整段推倒重来。</p>
+      </article>
+      <article class="step">
+        <h3>精剪与导出</h3>
+        <p>在时间线上调整节奏、补充转场与音效，添加字幕与片头片尾。确认无误后导出成片包，进入发布环节。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="works">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">作品案例</span>
+      <h2>不同题材的纯ai短剧实践</h2>
+      <p>以下展示了团队与创作者在纯ai短剧平台上完成的代表性作品。可按题材筛选或直接搜索，找到与你项目气质接近的参考。</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <span aria-hidden="true">🔍</span>
+        <label class="skip" for="workSearch">搜索作品</label>
+        <input id="workSearch" type="search" placeholder="搜索作品标题、题材或关键词…" autocomplete="off">
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="题材筛选">
+        <button class="chip active" data-cat="all">全部</button>
+        <button class="chip" data-cat="都市">都市</button>
+        <button class="chip" data-cat="古装">古装</button>
+        <button class="chip" data-cat="科幻">科幻</button>
+        <button class="chip" data-cat="悬疑">悬疑</button>
+      </div>
+    </div>
+    <p class="tip" id="filterTip" aria-live="polite">共 6 部作品，点击卡片右下角的点赞与收藏可以留下你的偏好。</p>
+
+    <div class="filter-grid" id="workGrid">
+      <article class="work" data-cat="都市" data-keywords="都市 换命 职场 反转">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1470229722913-7ea0d0a1a1c5?auto=format&fit=crop&w=800&q=80" alt="纯ai短剧都市题材作品《换命三十天》的霓虹街景分镜画面" width="800" height="500" loading="lazy">
+          <span class="tag">都市</span>
+        </div>
+        <div class="work-body">
+          <h3>换命三十天</h3>
+          <p>外卖骑手与集团继承人意外交换身份，三十天里各自重新认识生活。纯ai短剧版本以快节奏剪辑呈现双线对照。</p>
+          <div class="work-meta">
+            <span style="font-size:.8rem;color:var(--ink-3)">24 集 · 竖屏</span>
+            <div class="act">
+              <button class="like" data-count="1284"><span aria-hidden="true">♥</span><span class="n">1284</span></button>
+              <button class="save"><span aria-hidden="true">☆</span><span class="s">收藏</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="work" data-cat="古装" data-keywords="古装 长安 谋士 权谋">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1533106418989-88406c7cc8ca?auto=format&fit=crop&w=800&q=80" alt="纯ai短剧古装题材作品《长安十二时辰外传》的宫廷廊院画面" width="800" height="500" loading="lazy">
+          <span class="tag">古装</span>
+        </div>
+        <div class="work-body">
+          <h3>长安十二时辰外传</h3>
+          <p>一位默默无闻的录事，用一册旧账簿撬动朝局。纯ai短剧对服化道与群像构图的稳定还原是这部作品的亮点。</p>
+          <div class="work-meta">
+            <span style="font-size:.8rem;color:var(--ink-3)">18 集 · 竖屏</span>
+            <div class="act">
+              <button class="like" data-count="962"><span aria-hidden="true">♥</span><span class="n">962</span></button>
+              <button class="save"><span aria-hidden="true">☆</span><span class="s">收藏</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="work" data-cat="科幻" data-keywords="科幻 深空 记忆 星际">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1518078956530-2bd7f4d3c72c?auto=format&fit=crop&w=800&q=80" alt="纯ai短剧科幻题材作品《深空回声》的太空站舱段与星云画面" width="800" height="500" loading="lazy">
+          <span class="tag">科幻</span>
+        </div>
+        <div class="work-body">
+          <h3>深空回声</h3>
+          <p>空间站上唯一的医生发现，记忆可以被上传，也可以被删除。纯ai短剧以冷色调与长镜头营造孤独感。</p>
+          <div class="work-meta">
+            <span style="font-size:.8rem;color:var(--ink-3)">12 集 · 横竖双版</span>
+            <div class="act">
+              <button class="like" data-count="1573"><span aria-hidden="true">♥</span><span class="n">1573</span></button>
+              <button class="save"><span aria-hidden="true">☆</span><span class="s">收藏</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="work" data-cat="悬疑" data-keywords="悬疑 旧楼 失踪 推理">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1509721434272-b79147e0e708?auto=format&fit=crop&w=800&q=80" alt="纯ai短剧悬疑题材作品《旧楼的第七层》的昏暗楼梯间氛围画面" width="800" height="500" loading="lazy">
+          <span class="tag">悬疑</span>
+        </div>
+        <div class="work-body">
+          <h3>旧楼的第七层</h3>
+          <p>一栋没有七楼的旧公寓，却每晚都在电梯里多出一个人。纯ai短剧用固定机位与光影变化制造压迫感。</p>
+          <div class="work-meta">
+            <span style="font-size:.8rem;color:var(--ink-3)">16 集 · 竖屏</span>
+            <div class="act">
+              <button class="like" data-count="1108"><span aria-hidden="true">♥</span><span class="n">1108</span></button>
+              <button class="save"><span aria-hidden="true">☆</span><span class="s">收藏</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="work" data-cat="都市" data-keywords="都市 合租 生活 治愈">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80" alt="纯ai短剧都市题材作品《合租日记》的温馨室内生活场景" width="800" height="500" loading="lazy">
+          <span class="tag">都市</span>
+        </div>
+        <div class="work-body">
+          <h3>合租日记</h3>
+          <p>三个陌生人在同一屋檐下磨合出的日常。纯ai短剧以轻喜剧对白与自然光质感，呈现贴近生活的松弛叙事。</p>
+          <div class="work-meta">
+            <span style="font-size:.8rem;color:var(--ink-3)">20 集 · 竖屏</span>
+            <div class="act">
+              <button class="like" data-count="742"><span aria-hidden="true">♥</span><span class="n">742</span></button>
+              <button class="save"><span aria-hidden="true">☆</span><span class="s">收藏</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="work" data-cat="科幻" data-keywords="科幻 末日 种子 废土">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" alt="纯ai短剧科幻题材作品《最后一座种子库》的废土与穹顶建筑画面" width="800" height="500" loading="lazy">
+          <span class="tag">科幻</span>
+        </div>
+        <div class="work-body">
+          <h3>最后一座种子库</h3>
+          <p>荒漠深处的穹顶里，存着人类最后一批作物种子。纯ai短剧用宏大场景与细腻特写交替，讲述守护与传承。</p>
+          <div class="work-meta">
+            <span style="font-size:.8rem;color:var(--ink-3)">14 集 · 竖屏</span>
+            <div class="act">
+              <button class="like" data-count="1339"><span aria-hidden="true">♥</span><span class="n">1339</span></button>
+              <button class="save"><span aria-hidden="true">☆</span><span class="s">收藏</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="service">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">服务方案</span>
+      <h2>为不同规模的团队准备的纯ai短剧方案</h2>
+      <p>无论你是个人创作者、MCN 内容组，还是品牌方的自有内容团队，都可以按需选择算力、协作席位与导出规格，不必为用不到的功能付费。</p>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <div class="ico" aria-hidden="true">轻</div>
+        <h3>创作者版</h3>
+        <p>每月 300 分钟生成额度，单人工作台，支持 1080P 竖屏导出。适合把纯ai短剧当作日常更新方式的自媒体创作者。</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">团</div>
+        <h3>团队协作版</h3>
+        <p>多人分镜协作、评论批注与版本回溯，共享角色资产库与配音音色。适合需要周更、连更的短剧工作室。</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">企</div>
+        <h3>品牌定制版</h3>
+        <p>私有化部署、专属角色形象训练与合规审核流程，支持批量生成与自动化投放对接，让纯ai短剧成为品牌内容资产的一部分。</p>
+      </article>
+    </div>
+
+    <div class="case-grid" style="margin-top:2.6rem">
+      <div class="case-quote">
+        <p>“过去一条五分钟的短剧，光是对稿和确认角色形象就要两天。接入纯ai短剧之后，同一条内容的工作量被压到半天，团队终于有余力把精力放在故事本身。”</p>
+        <div class="who"><b>林岸</b>某短剧工作室内容负责人 · 2026 年 9 月访谈</div>
+      </div>
+      <dl class="kv">
+        <div class="kv-row"><dt>平均出片周期</dt><dd>从立项到首版成片约 12 分钟，含人工精修后约 1.5 小时</dd></div>
+        <div class="kv-row"><dt>角色一致性</dt><dd>跨镜头、跨场景保持 98.4% 以上的人物特征稳定度</dd></div>
+        <div class="kv-row"><dt>导出规格</dt><dd>竖屏 9:16、横屏 16:9 与方版 1:1 同步输出</dd></div>
+        <div class="kv-row"><dt>合规保障</dt><dd>内置敏感词与版权素材检测，成片阶段二次校验</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">常见问题</span>
+      <h2>关于纯ai短剧，你可能想先弄清楚这些</h2>
+      <p>以下是创作者咨询频率最高的几个问题。点击展开查看回答，如果仍未解决，可以通过页面底部的入口与我们联系。</p>
+    </div>
+    <div class="faq" id="faqList">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">纯ai短剧生成的作品可以商用吗？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>可以。在平台导出成片时，系统会附带一份生成记录与素材来源说明。使用平台授权范围内的音色与素材，成片可用于商业投放与平台分发；若涉及真人肖像或第三方品牌元素，建议在发布前自行完成二次确认。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">我完全没有编剧经验，能做出像样的短剧吗？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>没有问题。纯ai短剧内置了都市、古装、科幻、悬疑等题材的叙事模板，你只需给出一个梗概与想要的基调，系统会补全分场结构与冲突节奏。平台同时提供分镜级别的说明文案，帮助第一次创作的人理解每个镜头的意图。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">同一个角色在不同集数里会不会变得不一样？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>不会。角色形象一旦确认就会写入项目档案，后续所有镜头都从同一份档案读取特征，包括面部结构、发型、服装与体型。若你主动更换造型，系统会记录版本并在时间线上标记变更位置，方便回退。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">生成一部完整的纯ai短剧大概需要多久？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>以单集一分钟、共十二集的项目为例，系统批量生成约需十余分钟，加上人工挑选镜头、调整配音与精剪，整体在一到两小时内可以完成首版。具体耗时取决于每集的复杂度和你的修改频率。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">是否支持团队多人协作与版本管理？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>支持。团队协作版允许为剧本、分镜、配音分别指派负责人，所有改动按时间留痕，可随时对比与回滚。评论可以直接锚定在某个分镜下，避免来回传文件造成的版本混乱。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2>现在开始你的第一部纯ai短剧</h2>
+        <p>预约一次 20 分钟的演示，我们会用你的题材现场跑通完整流程，并给出适配的算力与协作建议。</p>
+      </div>
+      <button class="btn" id="openDemo">预约演示</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo"><span class="logo-mark" aria-hidden="true">AI</span>纯ai短剧</div>
+        <p class="foot-about">纯ai短剧是面向短剧创作者的一体化AI创作平台，覆盖剧本、分镜、角色、配音、剪辑与多平台分发，帮助团队用更短周期完成 AI 短剧制作。</p>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <ul>
+          <li><a href="#capability">核心能力</a></li>
+          <li><a href="#workflow">创作流程</a></li>
+          <li><a href="#works">作品案例</a></li>
+          <li><a href="#service">服务方案</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>支持</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">预约演示</a></li>
+          <li><a href="#top">回到页面顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系</h4>
+        <ul>
+          <li>邮箱：hello@chunaiduanju.example</li>
+          <li>工作时间：周一至周五 10:00–19:00</li>
+          <li>2026 年 12 月更新</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 纯ai短剧 · 一站式 AI 短剧创作平台</span>
+      <span>关键词：纯ai短剧 / AI短剧制作 / 纯AI短剧生成</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" aria-label="回到顶部">↑</button>
+
+<div class="modal-mask" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">预约纯ai短剧演示</h3>
+    <p>留下联系方式与想做的题材，我们会在一个工作日内联系你，附上对应的流程演示。</p>
+    <form id="demoForm">
+      <label for="demoName">称呼</label>
+      <input id="demoName" type="text" placeholder="怎么称呼你" required>
+      <label for="demoContact" style="margin-top:.8rem">联系方式</label>
+      <input id="demoContact" type="text" placeholder="手机号或邮箱" required>
+      <label for="demoNote" style="margin-top:.8rem">想做的题材</label>
+      <textarea id="demoNote" rows="3" placeholder="例如：都市悬疑，单集 1 分钟，计划周更"></textarea>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="modalClose">取消</button>
+        <button type="submit" class="btn btn-primary">提交</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"纯ai短剧",
+  "url":"https://www.chunaiduanju.example/",
+  "description":"纯ai短剧是一站式AI短剧创作平台，提供剧本生成、分镜设计、角色一致性、AI配音与一键成片能力。",
+  "foundingDate":"2024",
+  "contactPoint":{
+    "@type":"ContactPoint",
+    "contactType":"业务咨询",
+    "email":"hello@chunaiduanju.example",
+    "availableLanguage":"zh-CN"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"纯ai短剧",
+  "url":"https://www.chunaiduanju.example/",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.chunaiduanju.example/#works?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Mobile nav */
+  var toggle=document.getElementById('menuToggle');
+  var nav=document.getElementById('primaryNav');
+  toggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+    toggle.setAttribute('aria-label',open?'收起导航菜单':'展开导航菜单');
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast=document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},1900);
+  }
+
+  /* Filter + search */
+  var grid=document.getElementById('workGrid');
+  var cards=Array.prototype.slice.call(grid.querySelectorAll('.work'));
+  var chips=Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var searchInput=document.getElementById('workSearch');
+  var tip=document.getElementById('filterTip');
+  var currentCat='all';
+
+  function applyFilter(){
+    var q=(searchInput.value||'').trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(card){
+      var catOk=currentCat==='all'||card.dataset.cat===currentCat;
+      var text=(card.dataset.keywords+' '+card.textContent).toLowerCase();
+      var qOk=!q||text.indexOf(q)>-1;
+      var visible=catOk&&qOk;
+      card.style.display=visible?'':'none';
+      if(visible)shown++;
+    });
+    var old=grid.querySelector('.empty');
+    if(old)old.remove();
+    if(shown===0){
+      var d=document.createElement('div');
+      d.className='empty';
+      d.textContent='没有找到符合条件的作品，换个关键词或切换题材试试。';
+      grid.appendChild(d);
+      tip.textContent='当前没有匹配的作品。';
+    }else{
+      tip.textContent='共 '+shown+' 部作品'+(currentCat==='all'?'':'（题材：'+currentCat+'）')+(q?'，关键词“'+searchInput.value.trim()+'”':'')+'。';
+    }
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      currentCat=chip.dataset.cat;
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input',applyFilter);
+
+  /* Like & save */
+  grid.addEventListener('click',function(e){
+    var btn=e.target.closest('button');
+    if(!btn)return;
+    if(btn.classList.contains('like')){
+      var n=btn.querySelector('.n');
+      var base=parseInt(btn.dataset.count,10)||0;
+      if(btn.classList.toggle('liked')){
+        n.textContent=base+1;
+        showToast('已为这部纯ai短剧点赞');
+      }else{
+        n.textContent=base;
+        showToast('已取消点赞');
+      }
+    }else if(btn.classList.contains('save')){
+      var s=btn.querySelector('.s');
+      if(btn.classList.toggle('saved')){
+        s.textContent='已收藏';
+        showToast('已收藏到你的片单');
+      }else{
+        s.textContent='收藏';
+        showToast('已取消收藏');
+      }
+    }
+  });
+
+  /* FAQ */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    var a=item.querySelector('.faq-a');
+    q.addEventListener('click',function(){
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+      a.style.maxHeight=open?a.scrollHeight+'px':'0px';
+    });
+  });
+
+  /* Back to top */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){toTop.classList.add('show');}else{toTop.classList.remove('show');}
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  /* Modal */
+  var modal=document.getElementById('modal');
+  var openBtn=document.getElementById('openDemo');
+  var closeBtn=document.getElementById('modalClose');
+  var form=document.getElementById('demoForm');
+  function openModal(){
+    modal.classList.add('show');
+    document.getElementById('demoName').focus();
+  }
+  function closeModal(){
+    modal.classList.remove('show');
+    openBtn.focus();
+  }
+  openBtn.addEventListener('click',openModal);
+  closeBtn.addEventListener('click',closeModal);
+  modal.addEventListener('click',function(e){
+    if(e.target===modal)closeModal();
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&modal.classList.contains('show'))closeModal();
+  });
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    closeModal();
+    form.reset();
+    showToast('已收到预约，我们会尽快联系你');
+  });
+})();
+</script>
+</body>
+</html>
